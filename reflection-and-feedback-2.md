@@ -132,19 +132,6 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-## Use of AI
+# Use of AI
 
----
-
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
----
-
-## Resources allocation
-|**Task** |**Estimated time**|
-|:------: |:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+**AI is forbidden in this section**

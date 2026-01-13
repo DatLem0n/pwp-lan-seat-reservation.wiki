@@ -79,7 +79,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *The table can have the following structure*
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 ||||||| 
@@ -124,7 +124,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-## Use of AI
+# Use of AI
 
 ---
 
@@ -132,7 +132,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-## Resources allocation 
+# Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 

@@ -3,8 +3,8 @@
 * [DL1. API description](API-description)
 * [DL2. Database](Database)
 * [DL3. API implementation](API-implementation)
-* [DL4. API documentation and hypermedia](API-documentation-and-hypermedia)
-* [DL5. API Deployment and Consumption](API-deployment-and-consumption)
+* [DL4. API documentation and deployment](API-documentation-and-deployment)
+* [DL5. API client and Auxiliary Service](API-consumption)
 * FINAL. Reflection and evaluation
   * [Reflection and feedback. Student 1](reflection-and-feedback-1)
   * [Reflection and feedback. Student 2](reflection-and-feedback-2)

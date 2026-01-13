@@ -10,17 +10,13 @@
 </summary>
 
 <bloquote>
-In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
+In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP,  JSP or any other block script language).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
 
-In addition, you can either
-
-* Include an auxiliary service that interacts with your API (and possibly the client). More information in Exercise 4.
-* Deploy your web api in a production environment, as explained in Exercise 3
+In addition, must create an auxiliary service that interacts with your API (and possibly the client). More information in Exercise 4.
 
 </strong>
 <h3>CHAPTER GOALS</h3>
 <ul>
-<li>Deploy an API in a production environment </li>
 <li>Learn how to use APIs</li>
 <li>Implement a client that uses the project API</li>
 <li>Implement an auxiliary service that interacts with your API</li>
@@ -33,11 +29,11 @@ In addition, you can either
 
 <details>
 <summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 26 points)</strong>
+:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 25 points)</strong>
 </summary>
 
 <bloquote>
-You can get a maximum of 26 points after completing this section. You can check more detailed assessment criteria in the Lovelace return box for Deadline 5. 
+You can get a maximum of 25 points after completing this section. You can check more detailed assessment criteria in the Lovelace return box for Deadline 5. 
 </bloquote>
 
 </details>
@@ -98,7 +94,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 </summary>
 
 <bloquote>
-Draw a diagram of the client layout. Students can use any software they want to do the sketching. For more professional-like design, students can use any wireframing tool available in Internet. Some of them can be found from <a href="https://www.hostinger.com/tutorials/best-wireframing-tools">https://www.hostinger.com/tutorials/best-wireframing-tools</a>. <a href="http://pencil.evolus.vn/Default.html">Pencil </a>is free, open source and easy to use. Other options are Visio and Balsamiq (you need a license). You can also create the UI using a paper and a pencil and scan the resulting drawing.
+Draw a diagram of the client layout. Students can use any software they want to do the sketching. For more professional-like design, students can use any wireframing tool available in Internet. Some of them can be found from <a href="https://zapier.com/blog/best-wireframe-tools/">https://zapier.com/blog/best-wireframe-tools/</a>. <a href="http://pencil.evolus.vn/Default.html">Pencil </a>is free, open source and easy to use. Other options are Visio and Balsamiq (you need a license). You can also create the UI using a paper and a pencil and scan the resulting drawing.
 </bloquote>
 
 </details>
@@ -117,7 +113,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </summary>
 
 <bloquote>
-Draw the screen workflow of your client (which are the possible screens that you can access from one specific screen?)
+Draw the screen workflow of your client (show the possible screens that you can access from one specific screen, that is a hierarchy of screens)
 
 </bloquote>
 
@@ -151,7 +147,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 	</li>
 </ol>
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
-<strong> addition, should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources.</strong>
+<strong> addition, should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated by AI.</strong>
 </bloquote>
 
 </details>
@@ -164,9 +160,6 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 
 # Auxiliary Service
-
-Please, note that if you are deploying your WEB API as instructed in Exercise 3, you do not need to complete this task. 
-
 
 ## Service description
 ### Overview
@@ -232,7 +225,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 	</li>
 </ol>
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
-<strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources.</strong>
+<strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated by AI.</strong>
 </bloquote>
 
 </details>
@@ -243,90 +236,8 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-# Web API production deployment
 
-**NOTE: This section might have significant changes along the course, please stay tunned to possible modifications. They will be discussed in Discord / Lovelace**
-
-Please, note that if you are creating an auxiliary service, you do not need to complete this task. 
-
-
-## Deployment architecture
-### Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-You must provide an architecture diagram of the system ready for production deployment, including all the different components as well as their connections. 
-
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Add your diagram here*
-
----
-
-### Tools description
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-List all components you are using and a description of the role and functionality that this component has in the system. Explain why this component is necessary for and list alternatives. 
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Add your text here*
-
----
-
-## Deployment
-
-<details>
-<summary>
-:computer: Content that must be included in this section
-</summary>
-
-<bloquote>
-You must deploy the Wep API in environment similar to the one proposed in Exercise 3 and show that is working
-&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>Scripts needed to setup the environment and deploy the web apit&nbsp;</li>
-	<li>Software needed to create and maintain the certificates </li>
-	<li>A <a href="doc/README.md">README.md</a> file containing:
-		<ul>
-			<li>List of components that must be installed</li>
-			<li>How to setup the environment</li>
-			<li>How to deploy the web api into the environment</li>
-			<li>How to run the different tests to check that your environment is properly configure</li>
-		</ul>
-	</li>
-</ol>
-<strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources.</strong>
-</bloquote>
-
-</details>
-
----
-
-:pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
-
----
-
-
-## Use of AI
+# Use of AI
 
 ---
 
@@ -334,7 +245,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-## Resources allocation
+# Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
