@@ -60,7 +60,14 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The seat reservation Web API offers the ability to reserve available seats, get seat/event information and the cancellation of a seat reservation. It also handles user registration and login, management of user profiles and event details.
+
+
+User authentication is handled by username / password authentication, which then saves a JWT into the users cookies, which is then used to communicate with the API. LAN event coordinators are able to manage all reservations, event and user details through the API with an administrator account.
+
+
+The API is a part of the larger seat reservation platform, in which clients can connect to a webUI to reserve their seats. The API is in communication with a database, which saves all user, event, reservation and seat information.
+
 
 ---
 
@@ -89,7 +96,9 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The API allows users to choose an available seat from a map and reserve that seat for themselves. Each seat has its own unique id. Users have profiles with personal information. Users can modify this information. The user can review the details of their reservation. The user can also remove a reservation that they have made. All of the data is stored in a SQL database.
+
+![API-concept-diagram](uploads/API-concept-diag.png)
 
 ---
 
@@ -107,7 +116,8 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+Different clients (websites) that can view and reserve seats. Other services that can use API include a Telegram-bot for getting the number of available seats. Clients and services use REST API to get and post data through the reservation API node to the database.
+
 
 
 
@@ -131,7 +141,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+Example of seat reservation REST API: https://seatsurfing.io/docs/rest-api/ 
+This API is CRUD REST type because the API uses POST, GET, PUT and DELETE http-requests.
+
 
 ---
 
@@ -139,16 +151,12 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
+no use of AI
 ---
 
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|research|all|3 h| 
+|writing|all|2 h| 
