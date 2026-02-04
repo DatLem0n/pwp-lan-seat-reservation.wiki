@@ -121,7 +121,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Type|String|64 chars|Type of seat|None|None|
 |ReservedFor|Users.id|Valid user|Seat reservation|Nullable|Users.id|
 |Num|Int|Positive integer|Seat number|None|None|
-|EventId|Events.Id|Valid event identifier|Event for seats|None|Events.Id|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
