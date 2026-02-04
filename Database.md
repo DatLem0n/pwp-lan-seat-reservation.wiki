@@ -81,13 +81,13 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Id|Int|Positive integer|Identifier of user|Primary key, Auto increment|Events.Organizers, Seats.ReserveFor|
-|Username|String|64 chars|Username|Unique| None|
-|FirstName|String|64 chars|First name|None| None|
-|LastName|String|64 chars|Last name|None| None|
-|Email|String|64 chars|Email address|Unique| None|
-|Phone|String|64 chars|Phone number|None| None|
-|IsAdmin|Boolean|True/False|Admin status|None| None|
-|DOB|Date|Valid date|Date of birth|None| None|
+|Username|String|64 chars|Username of user|Unique| None|
+|FirstName|String|64 chars|First name or user|None| None|
+|LastName|String|64 chars|Last name of user|None| None|
+|Email|String|64 chars|Email address of user|Unique| None|
+|Phone|String|64 chars|Phone number of user|None| None|
+|IsAdmin|Boolean|True/False|Global admin status|None| None|
+|DOB|Date|Valid date|Date of birth of user|None| None|
 
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
