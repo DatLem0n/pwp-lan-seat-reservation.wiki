@@ -80,7 +80,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Users:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of user|Primary key, auto increment|Events.Organizers, Seats.ReserveFor|
+|Id|Int|Positive integer|Identifier of user|Primary key, Auto increment|Events.Organizers, Seats.ReserveFor|
 |Username|String|64 chars|Username|Unique| None|
 |FirstName|String|64 chars|First name|None| None|
 |LastName|String|64 chars|Last name|None| None|
@@ -92,7 +92,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of event|Primary key, auto increment|None|
+|Id|Int|Positive integer|Identifier of event|Primary key, Auto increment|None|
 |Name|String|64 chars|Name of event|unique|None|
 |Desc|String|256 chars| Description of event|None|None|
 |Organizers|Users.Id|Valid user| Main organizer of event|None|Users.Id|
@@ -102,8 +102,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Organizers:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|EventId|Events.Id|Valid event identifier|Event for organizers|None|Events.Id|
-|UserId|Users.id|Valid user identifier|Organizers of the event|None|None|
+|EventId|Events.Id|Valid event identifier|Event for organizers|Primary key|Events.Id|
+|UserId|Users.id|Valid user identifier|Organizers of the event|Primary key|Users.Id|
 
 **Locations:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
@@ -112,6 +112,13 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Name|String|64 chars|Name of event|unique|None|
 |Desc|String|256 chars| Description of event|None|None|
 |SeatsNum|Int|Positive integer|Number of seats in location|None|None|
+
+**Attendees:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Id|Int|Positive integer|Identifier of event|Primary key, Auto increment|None|
+|EventId|Events.Id|Valid event identifier|Event for attendees|None|Events.Id|
+|UserId|Users.id|Valid user identifier|Attendees for event in users|None|Users.id|
 
 **Seats:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
