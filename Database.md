@@ -80,7 +80,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Users:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integers|Identifier of user|Primary key, auto increment|Events.Organizers, Seats.ReserveFor|
+|Id|Int|Positive integer|Identifier of user|Primary key, auto increment|Events.Organizers, Seats.ReserveFor|
 |Username|String|64 chars|Username|Unique| None|
 |FirstName|String|64 chars|First name|None| None|
 |LastName|String|64 chars|Last name|None| None|
@@ -92,7 +92,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integers|Identifier of event|Primary key, auto increment|None|
+|Id|Int|Positive integer|Identifier of event|Primary key, auto increment|None|
 |Name|String|64 chars|Name of event|unique|None|
 |Desc|String|256 chars| Description of event|None|None|
 |Organizers|Users.Id|Valid user| Main organizer of event|None|Users.Id|
@@ -108,7 +108,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Locations:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integers|Identifier of location|Primary key, Auto increment| Events.Locations, Seats.Location|
+|Id|Int|Positive integer|Identifier of location|Primary key, Auto increment| Events.Locations, Seats.Location|
 |Name|String|64 chars|Name of event|unique|None|
 |Desc|String|256 chars| Description of event|None|None|
 |SeatsNum|Int|Positive integer|Number of seats in location|None|None|
@@ -116,11 +116,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Seats:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integers|Identifier of seat|Primary key, Auto increment|None|
+|Id|Int|Positive integer|Identifier of seat|Primary key, Auto increment|None|
 |Location|Locations.Id|Valid location| Location of seat|None|Locations.Id|
 |Type|String|64 chars|Type of seat|None|None|
 |ReservedFor|Users.id|Valid user|Seat reservation|Nullable|Users.id|
-|Num|Int|Positive integers|Seat number|None|None|
+|Num|Int|Positive integer|Seat number|None|None|
 |EventId|Events.Id|Valid event identifier|Event for seats|None|Events.Id|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
