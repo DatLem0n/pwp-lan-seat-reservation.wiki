@@ -1,4 +1,4 @@
-# Important information for Deadline 2
+![alt](url)# Important information for Deadline 2
 
 
 :bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
@@ -77,14 +77,42 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
-
+**Users:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|Id|Int|Positive integers|Identifier of user|Primary key, auto increment| Locations and seats and events|
+|Username|String|64 chars|Username|Unique| None|
+|FirstName|String|64 chars|First name|None| None|
+|LastName|String|64 chars|Last name|None| None|
+|Email|String|64 chars|Email address|Unique| None|
+|Phone|String|64 chars|Phone number|None| None|
+|IsAdmin|Boolean|True/False|Admin status|None| None|
+|DOB|Date|Valid date|Date of birth|None| None|
+
+**Events:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Id|Int|Positive integers|Identifier of event|Primary key, auto increment| Locations and seats and users|
 ||||||| 
 ||||||| 
 ||||||| 
+
+**Locations:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Id|Int|Positive integers|Identifier of location|Primary key, auto increment| Events and seats and users|
+||||||| 
+||||||| 
+||||||| 
+
+**Seats:**
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Id|Int|Positive integers|Identifier of seats|Primary key, auto increment| Events and locations and users|
+||||||| 
+||||||| 
+||||||| 
+
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
