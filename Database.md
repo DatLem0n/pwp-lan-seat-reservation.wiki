@@ -113,13 +113,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Desc|String|256 chars| Description of event|None|None|
 |SeatsNum|Int|Positive integer|Number of seats in location|None|None|
 
-**Attendees:**
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of event|Primary key, Auto increment|None|
-|EventId|Events.Id|Valid event identifier|Event for attendees|None|Events.Id|
-|UserId|Users.id|Valid user identifier|Attendees for event in users|None|Users.id|
-
 **Seats:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
