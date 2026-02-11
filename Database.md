@@ -80,7 +80,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Users:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of user|Primary key, Auto increment|Events.Organizers, Seats.ReserveFor|
+|Id|Int|Positive integer|Identifier of user|Primary key, Auto increment|Events.Organizers, Seats.ReservedFor|
 |Username|String|64 chars|Username of user|Unique| None|
 |FirstName|String|64 chars|First name or user|None| None|
 |LastName|String|64 chars|Last name of user|None| None|
@@ -88,20 +88,18 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Phone|String|64 chars|Phone number of user|None| None|
 |IsAdmin|Boolean|True/False|Global admin status|None| None|
 |DOB|Date|Valid date|Date of birth of user|None| None|
-|CreatedAt|Date|Valid date|Date of account creation|None| None|
+|CreationDate|Date|Valid date|Date of account creation|None| None|
 |LastLogin|Date|Valid date|Date of last login|None| None|
 
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Id|Int|Positive integer|Identifier of event|Primary key, Auto increment|None|
-|Name|String|64 chars|Name of event|unique|None|
+|Name|String|64 chars|Name of event|None|None|
 |Desc|String|256 chars| Description of event|None|None|
-|Organizers|Users.Id|Valid user| Main organizer of event|None|Users.Id|
-|Location|Locations.Id|Valid location| Location of event|None|Locations.Id|
 |Date|Date|Valid date|Date of event|None| None|
 
-**Organizers:**
+**EventOrganizers:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |EventId|Events.Id|Valid event identifier|Event for organizers|Primary key|Events.Id|
@@ -110,26 +108,19 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Locations:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of location|Primary key, Auto increment| Events.Locations, Seats.Location|
-|Name|String|64 chars|Name of event|unique|None|
-|Desc|String|256 chars| Description of event|None|None|
-|SeatsNum|Int|Positive integer|Number of seats in location|None|None|
-
-**Attendees:**
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of event|Primary key, Auto increment|None|
-|EventId|Events.Id|Valid event identifier|Event for attendees|None|Events.Id|
-|UserId|Users.id|Valid user identifier|Attendees for event in users|None|Users.id|
+|Id|Int|Positive integer|Identifier of location|Primary key, Auto increment|Seats.LocationId|
+|Name|String|64 chars|Name of location|Unique(eventID, Name)|None|
+|EventId|Events.Id|Valid event identifier|Event for location|None|Events.Id|
+|SeatCount|Int|Positive Integer|total seats in row|None|None|
 
 **Seats:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Id|Int|Positive integer|Identifier of seat|Primary key, Auto increment|None|
-|Location|Locations.Id|Valid location| Location of seat|None|Locations.Id|
+|LocationID|Locations.Id|Valid location| Location of seat|None|Locations.Id|
 |Type|String|64 chars|Type of seat|None|None|
-|ReservedFor|Attendees.id|Valid user|Seat reservation|Nullable|Attendees.id|
-|Num|Int|Positive integer|Seat number|None|None|
+|ReservedFor|Users.id|Valid user|Seat reservation|Nullable|User.id|
+|SeatNumber|Int|Positive Integer|Seat number in row|Unique(locationId, SeatNumber)|None|
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
