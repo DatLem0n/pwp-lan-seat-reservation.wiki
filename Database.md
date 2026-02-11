@@ -88,6 +88,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Phone|String|64 chars|Phone number of user|None| None|
 |IsAdmin|Boolean|True/False|Global admin status|None| None|
 |DOB|Date|Valid date|Date of birth of user|None| None|
+|CreatedAt|Date|Valid date|Date of account creation|None| None|
+|LastLogin|Date|Valid date|Date of last login|None| None|
 
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
