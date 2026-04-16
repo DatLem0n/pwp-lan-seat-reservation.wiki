@@ -1,8 +1,6 @@
 # Important information for Deadline 3
 
 
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 3** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
-
 ---
 <details>
 <summary>
@@ -52,13 +50,18 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
-
+|:--------------------:|:------------:|:--------------------:|:--------------------:|:-----------:|
+|Events          |    /events   |     List existing and creation of new events        |     GET, POST        |   yes    |
+|Event       | /events/{event-id}          |      Details, modification, and deletion of specific event        |     GET, POST, PUT, DELETE         |     yes    |
+|Locations       | /events/{event-id}/locations          |      List existing and creation of new locations in event        |     GET, POST         |     yes    |
+|Location       | /events/{event-id}/locations/{location-id}          |       Details, modification, and deletion of specific location        |     GET, POST, PUT, DELETE         |     yes    |
+|Seats       | /events/{event-id}/locations/{location-id}/seats          |      List existing and creation of new seats in location        |     GET, POST         |     yes    |
+|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Details, modification, reservation, and deletion of specific seat.        |     GET, POST, PUT, DELETE         |     yes    |
+|Users       | /users          |      Listing and creation of users        |     GET, POST         |     yes    |
+|User       | /users/{user-id}          |      Details, modification and deletion of a specific user        |     GET, POST, PUT, DELETE         |     yes    |
+|Login       | /auth/login          |      Password login (fetching JWT token from server)        |     POST         |     yes    |
 ---
 
 ## Basic implementation
