@@ -54,13 +54,13 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:--------------------:|:------------:|:--------------------:|:--------------------:|:-----------:|
 |Events          |    /events   |     List existing and creation of new events        |     GET, POST        |   yes    |
-|Event       | /events/{event-id}          |      Details, modification, and deletion of specific event        |     GET, POST, PUT, DELETE         |     yes    |
+|Event       | /events/{event-id}          |      Details, modification, and deletion of specific event        |     GET, PUT, DELETE         |     yes    |
 |Locations       | /events/{event-id}/locations          |      List existing and creation of new locations in event        |     GET, POST         |     yes    |
-|Location       | /events/{event-id}/locations/{location-id}          |       Details, modification, and deletion of specific location        |     GET, POST, PUT, DELETE         |     yes    |
+|Location       | /events/{event-id}/locations/{location-id}          |       Details, modification, and deletion of specific location        |     GET, PUT, DELETE         |     yes    |
 |Seats       | /events/{event-id}/locations/{location-id}/seats          |      List existing and creation of new seats in location        |     GET, POST         |     yes    |
-|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Details, modification, reservation, and deletion of specific seat.        |     GET, POST, PUT, DELETE         |     yes    |
+|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Details, modification, reservation, and deletion of specific seat.        |     GET, PUT, DELETE         |     yes    |
 |Users       | /users          |      Listing and creation of users        |     GET, POST         |     yes    |
-|User       | /users/{user-id}          |      Details, modification and deletion of a specific user        |     GET, POST, PUT, DELETE         |     yes    |
+|User       | /users/{user-id}          |      Details, modification and deletion of a specific user        |     GET, PUT, DELETE         |     yes    |
 |Login       | /auth/login          |      Password login (fetching JWT token from server)        |     POST         |     yes    |
 ---
 
