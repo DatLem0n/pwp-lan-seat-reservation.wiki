@@ -58,11 +58,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |Locations       | /events/{event-id}/locations          |      List existing and creation of new locations in event        |     GET, POST         |     yes    |
 |Location       | /events/{event-id}/locations/{location-id}          |       Details, modification, and deletion of specific location        |     GET, PUT, DELETE         |     yes    |
 |Seats       | /events/{event-id}/locations/{location-id}/seats          |      List existing and creation of new seats in location        |     GET, POST         |     yes    |
-|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Details, modification, reservation, and deletion of specific seat.        |     GET, PUT, DELETE         |     yes    |
+|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Details, modification, and deletion of specific seat.        |     GET, PUT, DELETE         |     yes    |
+|Seat Reservation       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Retrieval, reservation, and cancellation of a seat reservation        |     GET, POST, DELETE         |     yes    |
 |Users       | /users          |      Listing and creation of users        |     GET, POST         |     yes    |
 |User       | /users/{user-id}          |      Details, modification and deletion of a specific user        |     GET, PUT, DELETE         |     yes    |
+|Register       | /auth/register          |      Registration of a new user        |     POST         |    yes    |
 |Login       | /auth/login          |      Password login (fetching JWT token from server)        |     POST         |     yes    |
----
 
 ## Basic implementation
 <details>
