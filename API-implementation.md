@@ -155,7 +155,7 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: *Write your text here*
+REST principles are met in this API by exposing addressable resources through clear URIs (for example, /events, /events/{id}, and /events/{eventId}/locations). API is using standard HTTP methods (GET for retrieval, POST for creation/action requests, and DELETE for removal), and  interactions with the API are stateless, with each request containing all required context from path, body and headers. Connectedness is achieved through a hierarchical resource path that reflect domain relationships (event -> location -> seat).
 
 ---
 
