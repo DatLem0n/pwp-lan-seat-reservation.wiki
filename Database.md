@@ -88,7 +88,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |IsAdmin|Boolean|True/False, not null|Global admin status|Default false unless set|None|
 |Dob|Date|Valid date|Date of birth of user|Nullable|None|
 |CreationDate|Date|Valid date|Date of account creation|Nullable|None|
-|LastLogin|Date|Valid date|Date of last login|Nullable|None|
+|LastLogin|Timestamp|Valid date|Date of last login|Nullable|None|
 
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
