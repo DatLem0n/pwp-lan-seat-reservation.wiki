@@ -125,7 +125,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+<img width="1470" height="784" alt="image" src="https://github.com/user-attachments/assets/53b5f76d-70e6-476b-8ff7-8bb71dc009ff" />
 
 ---
 
