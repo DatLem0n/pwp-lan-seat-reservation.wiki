@@ -78,48 +78,52 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 **Users:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of user|Primary key, Auto increment|Events.Organizers, Seats.ReservedFor|
-|Username|String|64 chars|Username of user|Unique| None|
-|Password|String|64 chars|Hash of user password|None| None|
-|FirstName|String|64 chars|First name or user|None| None|
-|LastName|String|64 chars|Last name of user|None| None|
-|Email|String|64 chars|Email address of user|Unique| None|
-|Phone|String|64 chars|Phone number of user|None| None|
-|IsAdmin|Boolean|True/False|Global admin status|None| None|
-|DOB|Date|Valid date|Date of birth of user|None| None|
-|CreationDate|Date|Valid date|Date of account creation|None| None|
-|LastLogin|Date|Valid date|Date of last login|None| None|
+|Id|Long|Positive integer|Identifier of user|Primary key, Auto increment|EventOrganizers.UserId, Seats.ReservedForUserId|
+|Username|String|64 chars, not null|Username of user|Unique|None|
+|Password|String|64 chars, not null|Hash of user password|None|None|
+|FirstName|String|64 chars|First name of user|Nullable|None|
+|LastName|String|64 chars|Last name of user|Nullable|None|
+|Email|String|64 chars, not null|Email address of user|Unique|None|
+|Phone|String|64 chars|Phone number of user|Nullable|None|
+|IsAdmin|Boolean|True/False, not null|Global admin status|Default false unless set|None|
+|Dob|Date|Valid date|Date of birth of user|Nullable|None|
+|CreationDate|Date|Valid date|Date of account creation|Nullable|None|
+|LastLogin|Date|Valid date|Date of last login|Nullable|None|
 
 **Events:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of event|Primary key, Auto increment|None|
-|Name|String|64 chars|Name of event|None|None|
-|Desc|String|256 chars| Description of event|None|None|
-|Date|Date|Valid date|Date of event|None| None|
+|Id|Long|Positive integer|Identifier of event|Primary key, Auto increment|Locations.EventId, EventOrganizers.EventId|
+|Name|String|64 chars, not null|Name of event|None|None|
+|Description|String|256 chars|Description of event|Nullable|None|
+|Date|Date|Valid date|Date of event|Nullable|None|
 
 **EventOrganizers:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|EventId|Events.Id|Valid event identifier|Event for organizers|Primary key|Events.Id|
-|UserId|Users.id|Valid user identifier|Organizers of the event|Primary key|Users.Id|
+|Id|Long|Positive integer|Identifier of organizer mapping|Primary key, Auto generated|None|
+|EventId|Events.Id|Valid event identifier|Event reference|None|Events.Id|
+|UserId|Users.Id|Valid user identifier|Organizer reference|None|Users.Id|
+|EventId + UserId|Composite|Must be unique pair|Prevents duplicate organizer assignment|Unique constraint|None|
 
 **Locations:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of location|Primary key, Auto increment|Seats.LocationId|
-|Name|String|64 chars|Name of location|Unique(eventID, Name)|None|
-|EventId|Events.Id|Valid event identifier|Event for location|None|Events.Id|
-|SeatCount|Int|Positive Integer|total seats in row|None|None|
+|Id|Long|Positive integer|Identifier of location|Primary key, Auto increment|Seats.LocationId|
+|Name|String|64 chars, not null|Name of location|Unique(EventId, Name)|None|
+|EventId|Events.Id|Valid event identifier, not null|Event for location|Foreign key|Events.Id|
 
 **Seats:**
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Id|Int|Positive integer|Identifier of seat|Primary key, Auto increment|None|
-|LocationID|Locations.Id|Valid location| Location of seat|None|Locations.Id|
-|Type|String|64 chars|Type of seat|None|None|
-|ReservedFor|Users.id|Valid user|Seat reservation|Nullable|User.id|
-|SeatNumber|Int|Positive Integer|Seat number in row|Unique(locationId, SeatNumber)|None|
+|Id|Long|Positive integer|Identifier of seat|Primary key, Auto increment|None|
+|Version|Long|System managed|Optimistic locking version|Used by JPA `@Version`|None|
+|LocationId|Locations.Id|Valid location, not null|Location of seat|Foreign key|Locations.Id|
+|Type|String|64 chars|Type of seat|Nullable|None|
+|ReservedForUserId|Users.Id|Valid user|Seat reservation target|Nullable|Users.Id|
+|SeatNumber|Integer|Positive integer, not null|Seat number in location|Unique(LocationId, SeatNumber)|None|
+
+---
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
