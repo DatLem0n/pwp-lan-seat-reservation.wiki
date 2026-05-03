@@ -59,7 +59,7 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+The client application is a lightweight browser UI for LAN event seat booking and administration. Its goal is to give end users a simple way to register/login, browse events and locations, view seat availability, and create/cancel reservations without using a separate REST client tool. The client consumes the project REST API for authentication, event/location/seat listing, reservation operations, and organizer-side management actions (create/delete event, location, and seat batches).
 
 ---
 
@@ -80,7 +80,30 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+:pencil2:
+```mermaid
+flowchart TD
+    User[User] --> UC1[Login or register]
+    User --> UC2[Browse events and locations]
+    User --> UC3[View seat map]
+    User --> UC4[Reserve seat]
+    User --> UC5[Cancel reservation]
+    Organizer[Organizer/Admin] --> UC6[Create event]
+    Organizer --> UC7[Create location]
+    Organizer --> UC8[Create seats]
+    Organizer --> UC9[Delete event/location/seat]
+
+    UC1 --> A1["POST /auth/register, POST /auth/login"]
+    UC2 --> A2["GET /events, GET /events/{eventId}/locations"]
+    UC3 --> A3["GET /events/{eventId}/locations/{locationId}/seats"]
+    UC4 --> A4["POST /events/{eventId}/locations/{locationId}/seats/{seatId}/reservation"]
+    UC5 --> A5["DELETE /events/{eventId}/locations/{locationId}/seats/{seatId}/reservation"]
+    UC6 --> A6["POST /events"]
+    UC7 --> A7["POST /events/{eventId}/locations"]
+    UC8 --> A8["POST /events/{eventId}/locations/{locationId}/seats"]
+    UC9 --> A9["DELETE /events/{eventId}, DELETE /events/{eventId}/locations/{locationId}, DELETE /events/{eventId}/locations/{locationId}/seats/{seatId}"]
+```
+The primary actor is a logged-in user who reserves seats; an organizer/admin actor uses management views to maintain event data.
 
 ---
 
@@ -101,7 +124,24 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+```mermaid
+flowchart TD
+    Home[index.html]
+    Auth[auth.html]
+    Seats[seats.html]
+    Manage[manage.html]
+    LoggedOut[logged-out.html]
+
+    Home --> Auth
+    Home --> Seats
+    Home --> Manage
+    Auth --> Seats
+    Seats --> Auth
+    Seats --> Manage
+    Manage --> Seats
+    Manage --> Auth
+    Auth --> LoggedOut
+```
 
 ---
 
@@ -121,7 +161,21 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Add your diagrams here*
+```mermaid
+flowchart LR
+    A[Open app] --> B{Token in localStorage?}
+    B -- No --> C[auth.html]
+    B -- Yes --> D[seats.html]
+    C --> E[POST /auth/login]
+    E --> D
+    D --> F[Load events + locations + seats]
+    F --> G[Reserve or cancel seat]
+    D --> H[manage.html]
+    H --> I[Create/delete event, location, seats]
+    D --> J[Logout]
+    H --> J
+    J --> K[logged-out.html]
+```
 
 ## Client implementation
 
@@ -154,7 +208,16 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+Client implementation is in the `client/` directory. It is served by Nginx in the Docker setup and uses fetch calls to the API base URL (`/api`). Key implemented features are:
+
+- JWT login/register flow and token storage in browser localStorage.
+- Protected screens for seat reservation and event management.
+- Event/location selectors and live seat rendering with reservation dialog actions.
+- Organizer controls for creating and deleting events/locations/seats.
+
+
+screenshots:
+
 
 ---
 
@@ -198,7 +261,13 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+:pencil2:
+```mermaid
+flowchart LR
+    Client[Browser client] <--> API[Spring REST API]
+    API <--> DB[(MariaDB)]
+    Aux[Auxiliary service] <--> API
+```
 
 ---
 ## Auxiliary service implementation
@@ -241,7 +310,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+Cursor AI was used to improve wording and help with mermaid graph formatting in the documentation. Everything was verified manually against the implementation.
 
 ---
 

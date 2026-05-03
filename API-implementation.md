@@ -54,15 +54,15 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:--------------------:|:------------:|:--------------------:|:--------------------:|:-----------:|
 |Events          |    /events   |     List existing and creation of new events        |     GET, POST        |   yes    |
-|Event       | /events/{event-id}          |      Details, modification, and deletion of specific event        |     GET, PUT, DELETE         |     yes    |
+|Event       | /events/{event-id}          |      Details and deletion of specific event        |     GET, DELETE         |     yes    |
 |Locations       | /events/{event-id}/locations          |      List existing and creation of new locations in event        |     GET, POST         |     yes    |
-|Location       | /events/{event-id}/locations/{location-id}          |       Details, modification, and deletion of specific location        |     GET, PUT, DELETE         |     yes    |
+|Location       | /events/{event-id}/locations/{location-id}          |       Details and deletion of specific location        |     GET, DELETE         |     yes    |
 |Seats       | /events/{event-id}/locations/{location-id}/seats          |      List existing and creation of new seats in location        |     GET, POST         |     yes    |
-|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Details, modification, and deletion of specific seat.        |     GET, PUT, DELETE         |     yes    |
-|Seat Reservation       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Retrieval, reservation, and cancellation of a seat reservation        |     GET, POST, DELETE         |     yes    |
-|Users       | /users          |      Listing and creation of users        |     GET, POST         |     yes    |
-|User       | /users/{user-id}          |      Details, modification and deletion of a specific user        |     GET, PUT, DELETE         |     yes    |
-|Register       | /auth/register          |      Registration of a new user        |     POST         |    yes    |
+|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Deletion of a specific seat by path parameter.        |     DELETE         |     yes    |
+|Seat Reservation       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Reservation and cancellation of a seat reservation        |     POST, DELETE         |     yes    |
+|Users       | /users          |      Listing of users (admin only in service logic)        |     GET         |     yes    |
+|User       | /users/{user-id}          |      Details and modification of a specific user        |     GET, PUT         |     yes    |
+|Register / Delete own account       | /auth/register          |      Registration of a new user and deletion of authenticated user's own account (no request body on DELETE)        |     POST, DELETE         |    yes    |
 |Login       | /auth/login          |      Password login (fetching JWT token from server)        |     POST         |     yes    |
 
 ## Basic implementation
@@ -136,7 +136,7 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+DTO validation tests helped us catch invalid payload handling early (empty fields, too long values, invalid email format, and negative seat counts), which reduced request failures at runtime. During API testing we also fixed status-code consistency in error handling by routing common failures through the global exception handler (`404` for missing resources, `403` for ownership violations, `401` for bad credentials, and `409` for concurrent update conflicts).
 
 ---
 
@@ -184,7 +184,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+Path parameters are converted by Spring from URL segments to `Long` values through `@PathVariable` (for example `eventId`, `locationId`, `seatId`, `userId`). This keeps controller method signatures strongly typed and rejects invalid numeric IDs before any service logic runs. The implementation currently relies on basic type conversion instead of custom converter classes, which keeps complexity low.
 
 ---
 
@@ -201,7 +201,7 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+JSON schema validation is implemented via Jakarta Bean Validation annotations on DTO classes (`@Size`, `@Email`, `@NotNull`, `@Positive`, etc.) rather than external JSON Schema files. Controllers use `@Valid` to enforce these constraints on request bodies before processing business logic. Validation tests in `src/test/java/.../dto` cover error cases such as invalid emails, empty required fields, oversized strings, and negative seat counts, helping keep API input handling predictable.
 
 ---
 
@@ -218,8 +218,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
-
+Server-side caching is not implemented in this version. All `GET` endpoints read fresh data from the database through service and repository layers. This simplifies correctness as the reservation state is frequently changing.
 ---
 
 ### Authentication
@@ -235,7 +234,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+Authentication is JWT-based. Public endpoints are `/auth/register` and `/auth/login`, all other endpoints require authentication in `SecurityConfig`. On successful login the API returns a token that clients send as `Authorization: Bearer <token>`. Access control decisions are enforced in service logic (for example user profile and reservation ownership checks) and surfaced via `403 Forbidden` when a user tries to modify resources they do not own. API key distribution is not implemented because this project uses user login tokens instead of static client keys.
 
 ---
 
@@ -243,7 +242,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+Cursor AI was used to improve wording in the documentation. Everything was verified manually against the implementation.
 
 ---
 
