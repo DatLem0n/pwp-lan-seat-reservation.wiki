@@ -61,8 +61,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Deletion of a specific seat by path parameter.        |     DELETE         |     yes    |
 |Seat Reservation       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Reservation and cancellation of a seat reservation        |     POST, DELETE         |     yes    |
 |Users       | /users          |      Listing of users (admin only in service logic)        |     GET         |     yes    |
-|User       | /users/{user-id}          |      Details and modification of a specific user        |     GET, PUT         |     yes    |
-|Register / Delete own account       | /auth/register          |      Registration of a new user and deletion of authenticated user's own account (no request body on DELETE)        |     POST, DELETE         |    yes    |
+|User       | /users/{user-id}          |      Details and modification of a specific user and deletion of authenticated user's own account (no request body on DELETE)        |     GET, PUT, DELETE         |     yes    |
+|Register       | /auth/register          |      Registration of a new user        |     POST         |    yes    |
 |Login       | /auth/login          |      Password login (fetching JWT token from server)        |     POST         |     yes    |
 
 ## Basic implementation
