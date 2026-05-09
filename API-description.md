@@ -141,6 +141,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 Example of seat reservation REST API: https://seatsurfing.io/docs/rest-api/ 
 This API is CRUD REST type because the API uses POST, GET, PUT and DELETE http-requests.
+Example client of Seatsurfing REST API is their own Web Booking Interface: https://seatsurfing.io/docs/booking-ui/
 
 
 ---
