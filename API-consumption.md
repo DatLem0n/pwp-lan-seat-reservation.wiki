@@ -59,7 +59,7 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-The client application is a lightweight browser UI for LAN event seat booking and administration. Its goal is to give end users a simple way to register/login, browse events and locations, view seat availability, and create/cancel reservations without using a separate REST client tool. The client consumes the project REST API for authentication, event/location/seat listing, reservation operations, and organizer-side management actions (create/delete event, location, and seat batches).
+The client application is a lightweight browser UI for LAN event seat booking and administration. Its goal is to give end users a simple way to register/login, browse events and locations, view seat availability, and create/cancel reservations without using a separate REST client tool. The client consumes the project REST API for authentication, event/location/seat listing, reservation operations, user profile administration, and organizer-side management actions (create/delete event, location, and seat batches).
 
 ---
 
@@ -80,7 +80,6 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2:
 ```mermaid
 flowchart TD
     User[User] --> UC1[Login or register]
@@ -88,6 +87,8 @@ flowchart TD
     User --> UC3[View seat map]
     User --> UC4[Reserve seat]
     User --> UC5[Cancel reservation]
+    User --> UC10[Read reservation details]
+    Admin[Admin] --> UC11[Manage users]
     Organizer[Organizer/Admin] --> UC6[Create event]
     Organizer --> UC7[Create location]
     Organizer --> UC8[Create seats]
@@ -101,9 +102,10 @@ flowchart TD
     UC6 --> A6["POST /events"]
     UC7 --> A7["POST /events/{eventId}/locations"]
     UC8 --> A8["POST /events/{eventId}/locations/{locationId}/seats"]
-    UC9 --> A9["DELETE /events/{eventId}, DELETE /events/{eventId}/locations/{locationId}, DELETE /events/{eventId}/locations/{locationId}/seats/{seatId}"]
+    UC9 --> A9["DELETE /events/{eventId}, DELETE /events/{eventId}/locations/{locationId}, DELETE /events/{eventId}/locations/{locationId}/seats (body: id)"]
+    UC10 --> A10["GET /events/{eventId}/locations/{locationId}/seats/{seatId}/reservation, GET /events/{eventId}/locations/{locationId}/seats/reservations"]
+    UC11 --> A11["GET /users, GET /users/{userId}, PUT /users/{userId}, DELETE /users/{userId}"]
 ```
-The primary actor is a logged-in user who reserves seats; an organizer/admin actor uses management views to maintain event data.
 
 ---
 
@@ -213,6 +215,8 @@ Client implementation is in the `client/` directory. It is served by Nginx in th
 - JWT login/register flow and token storage in browser localStorage.
 - Protected screens for seat reservation and event management.
 - Event/location selectors and live seat rendering with reservation dialog actions.
+- Reservation reporting views for one seat or all seats in a location.
+- User-management screen for listing, reading, editing and deleting users.
 - Organizer controls for creating and deleting events/locations/seats.
 
 
@@ -261,7 +265,6 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2:
 ```mermaid
 flowchart LR
     Client[Browser client] <--> API[Spring REST API]

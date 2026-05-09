@@ -61,7 +61,7 @@ A really short version of an overview for the RESTful Web API could be:
 The seat reservation Web API offers the ability to reserve available seats, get seat/event information and the cancellation of a seat reservation. It also handles user registration and login, management of user profiles and event details.
 
 
-User authentication is handled by username / password authentication, which then saves a JWT into the users cookies, which is then used to communicate with the API. LAN event coordinators are able to manage all reservations, event and user details through the API with an administrator account.
+User authentication is handled by username/password login. After successful login the API returns a JWT, and clients send it in the `Authorization: Bearer <token>` header on subsequent requests. Authorization checks are enforced in service logic so resource owners (and admins where applicable) can manage reservation, profile and management operations.
 
 
 The API is a part of the larger seat reservation platform, in which clients can connect to a webUI to reserve their seats. The API is in communication with a database, which saves all user, event, reservation and seat information.

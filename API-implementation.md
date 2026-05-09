@@ -58,10 +58,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |Locations       | /events/{event-id}/locations          |      List existing and creation of new locations in event        |     GET, POST         |     yes    |
 |Location       | /events/{event-id}/locations/{location-id}          |       Details and deletion of specific location        |     GET, DELETE         |     yes    |
 |Seats       | /events/{event-id}/locations/{location-id}/seats          |      List existing and creation of new seats in location        |     GET, POST         |     yes    |
-|Seat       | /events/{event-id}/locations/{location-id}/seats/{seat-id}          |      Deletion of a specific seat by path parameter.        |     DELETE         |     yes    |
-|Seat Reservation       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Reservation and cancellation of a seat reservation        |     POST, DELETE         |     yes    |
+|Seat       | /events/{event-id}/locations/{location-id}/seats          |      Deletion of a specific seat by JSON body (`{"id": ...}`) and listing/creation of seats in a location        |     GET, POST, DELETE         |     yes    |
+|Seat Reservations (location)       | /events/{event-id}/locations/{location-id}/seats/reservations          |      List reservation data for all seats in a location        |     GET         |     yes    |
+|Seat Reservation (single seat)       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Read, create, and cancel a single seat reservation        |     GET, POST, DELETE         |     yes    |
 |Users       | /users          |      Listing of users (admin only in service logic)        |     GET         |     yes    |
-|User       | /users/{user-id}          |      Details and modification of a specific user and deletion of authenticated user's own account (no request body on DELETE)        |     GET, PUT, DELETE         |     yes    |
+|User       | /users/{user-id}          |      Details, modification and deletion of a specific user (resource owner or admin)        |     GET, PUT, DELETE         |     yes    |
 |Register       | /auth/register          |      Registration of a new user        |     POST         |    yes    |
 |Login       | /auth/login          |      Password login (fetching JWT token from server)        |     POST         |     yes    |
 
@@ -234,7 +235,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-Authentication is JWT-based. Public endpoints are `/auth/register` and `/auth/login`, all other endpoints require authentication in `SecurityConfig`. On successful login the API returns a token that clients send as `Authorization: Bearer <token>`. Access control decisions are enforced in service logic (for example user profile and reservation ownership checks) and surfaced via `403 Forbidden` when a user tries to modify resources they do not own. API key distribution is not implemented because this project uses user login tokens instead of static client keys.
+Authentication is JWT-based. Public endpoints are `/auth/register` and `/auth/login`, all other endpoints require authentication in `SecurityConfig`. On successful login the API returns a token that clients send as `Authorization: Bearer <token>`. Access control decisions are enforced in service logic (for example user profile and reservation ownership checks) and surfaced via `403 Forbidden` when a user tries to modify resources they do not own. Account deletion is implemented through `DELETE /users/{userId}` (owner/admin validated in service logic). API key distribution is not implemented because this project uses user login tokens instead of static client keys.
 
 ---
 
