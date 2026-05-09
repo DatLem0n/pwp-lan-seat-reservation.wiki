@@ -115,9 +115,27 @@ List all components you are using and a description of the role and functionalit
 
 :pencil2: *Add your text here*
 
-**Database: MariaDB**
-Database serves as the "Source of Truth" and manages structured data such as user information and event details. A relational database is critical for this system to ensure data integrity and concurrency control, making sure that two users cannot reserve same seat at the same time. Also it keeps track of relations between different entities: events <-> locations <-> seats <-> users. Possible alternatives for database: PostGreSQL, MySQL or SQLite.
+**Database: MariaDB**  
+Database serves as the "Source of Truth" and manages structured data such as user information and event details. A relational database is critical for this system to ensure data integrity and concurrency control, making sure that two users cannot reserve same seat at the same time. Also it keeps track of relations between different entities: events <-> locations <-> seats <-> users.  
+Possible alternatives for database: PostgreSQL, MySQL or SQLite.
 
+**Backend framework: Spring Boot**  
+Spring Boot is the framework with which the API is built. Spring provides implementations of REST endpoints, which can be easily tailored. Spring addon JPA make interfacing with the database painless. JPA the reduces risk of programmer error by abstracting the database operations into simple to use interfaces. Spring reduces the amount of boilerplate code needed to create a functional web app. We chose Spring Boot for it's robustness and for the Java development experience.  
+Possible alternatives: Flask, FastAPI
+
+**Containirization platform: Docker**  
+Docker together with Docker Compose is used to create and run all the pieces of the application. Docker makes the application portable and makes development easy. Docker Compose streamlines the deployment process into a single file and command.  
+Possible alternatives: Kubernetes, LXC, bare metal
+
+**Web server and reverse proxy: Nginx**  
+Nginx both serves the frontend files to for the client and proxies requests to the API. Nginx handles TLS termination for all the endpoints.  
+Possible alternative: Apache
+
+**Certificate manager: Certbot**  
+Certbot manages the certificate needed for TLS. Certbot gets the certificate from Lets Encrypt. It also periodically checks if the certificate needs to be renewed, if it does, Certbot renews it.  
+Possible alternative: Manually managing certificates
+
+ 
 ---
 
 ## Deployment
