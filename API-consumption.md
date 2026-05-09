@@ -243,11 +243,7 @@ You must provide a description of the service. You must clarify which are the go
 
 </details>
 
----
-
-:pencil2: *Write your description here*
-
----
+A Telegram bot that can be used to query event details from the backend. The bot uses the same API as the frontend client. It would be possible to query the data straight from the database. This would be useful in high load applications where extra load on the API service would have a negative effect on query performance.
 
 ### Functional requirements
 
