@@ -115,6 +115,9 @@ List all components you are using and a description of the role and functionalit
 
 :pencil2: *Add your text here*
 
+**Database: MariaDB**
+Database serves as the "Source of Truth" and manages structured data such as user information and event details. A relational database is critical for this system to ensure data integrity and concurrency control, making sure that two users cannot reserve same seat at the same time. Also it keeps track of relations between different entities: events <-> locations <-> seats <-> users. Possible alternatives for database: PostGreSQL, MySQL or SQLite.
+
 ---
 
 ## Deployment
