@@ -96,8 +96,6 @@ This section is important because it outlines the concepts that you will later i
 
 The API allows users to choose an available seat from a map and reserve that seat for themselves. Each seat has its own unique id. Users have profiles with personal information. Users can modify this information. The user can review the details of their reservation. The user can also remove a reservation that they have made. All of the data is stored in a SQL database.
 
-![API-concept-diagram](uploads/API-concept-diag.png)
-
 ---
 
 ## API consumers
