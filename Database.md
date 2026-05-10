@@ -172,10 +172,4 @@ No AI used in this part.
 ---
 
 # Resources allocation 
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+See DL5 for whole project
