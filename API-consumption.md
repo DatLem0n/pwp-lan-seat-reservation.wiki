@@ -165,7 +165,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ```mermaid
 flowchart LR
-    A[Open app] --> B{Token in localStorage?}
+    A[Open site] --> B{Token in localStorage?}
     B -- No --> C[auth.html]
     B -- Yes --> D[seats.html]
     C --> E[POST /auth/login]
@@ -222,6 +222,26 @@ Client implementation is in the `client/` directory. It is served by Nginx in th
 
 screenshots:
 
+Home page when logged out:
+<img width="953" height="312" alt="image" src="https://github.com/user-attachments/assets/0ec7e729-88a6-487f-8194-13f4eecf0d3a" />
+
+
+Home page when logged in:
+<img width="969" height="314" alt="image" src="https://github.com/user-attachments/assets/099a7515-c481-4642-afe1-0bbf57a0f953" />
+
+
+Registration:
+<img width="964" height="816" alt="image" src="https://github.com/user-attachments/assets/2508206f-aa7a-4753-8f85-062e9aa67e4a" />
+
+Event management:
+<img width="1019" height="986" alt="image" src="https://github.com/user-attachments/assets/551e20ba-cbd2-4ba0-bc32-7cd3c3425968" />
+
+Seat reservation:
+<img width="973" height="615" alt="image" src="https://github.com/user-attachments/assets/a9165489-4e56-41bc-9563-a0b1ac351fac" />
+
+User management:
+<img width="1003" height="737" alt="image" src="https://github.com/user-attachments/assets/e3955d5c-b9ce-461a-9cf6-5ff80eb92cdd" />
+
 
 ---
 
@@ -244,6 +264,10 @@ You must provide a description of the service. You must clarify which are the go
 </details>
 
 A Telegram bot that can be used to query event details from the backend. The bot uses the same API as the frontend client. It would be possible to query the data straight from the database. This would be useful in high load applications where extra load on the API service would have a negative effect on query performance.
+
+<img width="554" height="621" alt="image" src="https://github.com/user-attachments/assets/16ab0c66-6033-492d-96ed-417ff86683ea" />
+<img width="554" height="621" alt="image" src="https://github.com/user-attachments/assets/4de34399-9bc9-47e2-ad52-23cea8005dc6" />
+
 
 ### Functional requirements
 
