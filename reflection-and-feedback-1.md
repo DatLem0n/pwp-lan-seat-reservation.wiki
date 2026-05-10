@@ -87,7 +87,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-The main thing I would do differently is the reservation storing in the database in the way explained above.
+The main thing I would do differently is the reservation storing in the database in the way explained above. I would also delegate the front end development to someone who knows and enjoys that.
 
 ---
 
