@@ -124,7 +124,7 @@ Possible alternatives for database: PostgreSQL, MySQL or SQLite.
 Spring Boot is the framework with which the API is built. Spring provides implementations of REST endpoints, which can be easily tailored. Spring addon JPA make interfacing with the database painless. JPA the reduces risk of programmer error by abstracting the database operations into simple to use interfaces. Spring reduces the amount of boilerplate code needed to create a functional web app. We chose Spring Boot for it's robustness and for the Java development experience.  
 Possible alternatives: Flask, FastAPI
 
-**Containirization platform: Docker**  
+**Containerization platform: Docker**  
 Docker together with Docker Compose is used to create and run all the pieces of the application. Docker makes the application portable and makes development easy. Docker Compose streamlines the deployment process into a single file and command.  
 Possible alternatives: Kubernetes, LXC, bare metal
 
