@@ -248,11 +248,5 @@ Cursor AI was used to improve wording in the documentation. Everything was verif
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-
+See DL5 for whole project
 
