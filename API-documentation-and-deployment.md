@@ -93,7 +93,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-![API-concept-diagram](uploads/API-concept-diag.png)
+![Deployment diagram](uploads/deployment_diagram.svg)
 
 ---
 
