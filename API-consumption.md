@@ -333,7 +333,7 @@ flowchart LR
 
 ---
 
-Cursor AI was used to improve wording and help with mermaid graph formatting in the documentation. Everything was verified manually against the implementation.
+Cursor AI was used to improve wording and help with mermaid graph formatting in the documentation. Everything was verified manually against the implementation. Agentic AI was used to help with developing the client.
 
 ---
 
