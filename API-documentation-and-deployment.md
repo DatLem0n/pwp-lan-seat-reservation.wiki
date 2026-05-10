@@ -65,8 +65,8 @@ For all resources you must cover:
 
 ---
 
-
-:pencil2: <em>Put the link to your API documentation here</em>
+API Docs link:
+https://pwp.kuusinet.fi/apidocs/
 
 
 ---
@@ -176,7 +176,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+Cursor AI was used to assist with the creation of the OpenAPI documentation. Base document was created by hand and then the formatting and strings were matched with the help of the cursor AI agent. Everything was then checked manually against the implementation.
 
 ---
 
