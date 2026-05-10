@@ -93,7 +93,8 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-![Deployment-diagram](uploads/deployment_diagram.svg)
+<img width="766" height="931" alt="deployment_diagram" src="https://github.com/user-attachments/assets/8d9ec5ec-22b3-49ea-9bf4-281b31f15abf" />
+
 
 ---
 
