@@ -337,11 +337,11 @@ Cursor AI was used to improve wording and help with mermaid graph formatting in 
 
 ---
 
-# Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+# Resources allocation for whole project
+| **Student**|**Estimated time**|
+|:----------:|:----------------:|
+|Kalle Asmundi|130h| 
+||| 
+|||
+ 
+ 
