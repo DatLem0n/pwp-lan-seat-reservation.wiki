@@ -184,9 +184,4 @@ Cursor AI was used to assist with the creation of the OpenAPI documentation. Bas
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+See DL5 for whole project
