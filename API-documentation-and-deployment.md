@@ -93,7 +93,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-![Deployment diagram](uploads/deployment_diagram.svg)
+![Deployment-diagram](uploads/deployment_diagram.svg)
 
 ---
 
@@ -135,7 +135,7 @@ Possible alternative: Apache
 Certbot manages the certificate needed for TLS. Certbot gets the certificate from Lets Encrypt. It also periodically checks if the certificate needs to be renewed, if it does, Certbot renews it.  
 Possible alternative: Manually managing certificates
 
-**API documentation: Swagger**
+**API documentation: Swagger**  
 Swagger serves the API documentation on an interactive and easy to read webpage.
 
  
