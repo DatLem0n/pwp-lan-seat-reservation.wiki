@@ -47,7 +47,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 
 
-:pencil2: *Write the name of the student that wrote this section*
+Eemeli Kyröläinen
 
 ---
 ## Future Work
@@ -65,9 +65,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-
-
-:pencil2: *Write here your text*
+For future improvements I would like to include *Event Organizers* column that is already in database (currently unused) for creation/deletion of events/locations/seats in similar way to already existing admin privileges in the current version but only for creating events (including locations and seats) or deleting their own events. This would need addition of some kind of applying endpoint for normal users to be promoted as a event organizer. I would also like to have some way of creating admin users without having manually set admin permissions from database. All of this would also need more tests for different scenarios that might occur. Lastly the client is also quite crud in it's current form and would need some visual upgrades but all in all current state of the project covers basic needs of a seat reservation API.
 
 ---
 
@@ -86,8 +84,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+If I were to do this project again from the start, I would firstly design all the different endpoints and how they would look and work, after that I would design business logic and database for the endpoints. Because we designed in directly opposite way, the endpoints feel a bit clunk in the way they are implemented based on database design. This endpoint first design style would also allow frontend development to be started way earlier as we would know how the endpoints should look and act.
 
 ---
 
@@ -108,7 +105,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+Most of the difficulties came from learning how Spring Boot works and how to develop different parts of the API and business logic with it. This was not made any easier with Java way of generating a lot boilerplate code at runtime with annotations. But personally for me the most difficult parts were debugging different errors that arise as the project grew to multiple components and dozens of source files inside the Java part of the code base alone. This made it difficult to determine what caused which error as you needed to hop through multiple files and make sure that components are connected correctly. I think the easiest part was the actual writing the code once I got hang of how different parts of the project should work.
 
 ---
 
@@ -128,7 +125,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+I think the course has a little too much work as most of the people who take this course don't have much if any previous experience in creating APIs, so most of the stuff in this course is new knowledge and needs to be understood before it can be used. So I think the project scope should be reduced by removing the Auxiliary Service or the Client part as the backend and database design take already a lot of time. Also there should be more times in Lovelace for meetings and other reservations as we were forced to take middle point meeting with end meeting as there as were no times available at the first deadline meetings the were suitable for our all of our schedule.
 
 ---
 
