@@ -47,7 +47,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 
 
-:pencil2: *Write the name of the student that wrote this section*
+Kalle Asmundi
 
 ---
 ## Future Work
@@ -67,7 +67,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+The main improvement I would do is have the reservations in their own table instead of just being an attribute of the seat. The current implementation works just fine, but a separate reservation object would allow for more detailed information and complex handling. In addition there are a few features needed to make the API production ready like event organizer permissions etc.. The client is quite basic currently and the UX is not that great. That would need some improvements as well. For example normal users can see pages they probably should not. No sensitive information is shown but the page is still there. A separate admin section for the site would resolve this problem. All in all the application stack, in it's current state, could technically be used for seat reservation at a real LAN party.
 
 ---
 
@@ -87,7 +87,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+The main thing I would do differently is the reservation storing in the database in the way explained above.
 
 ---
 
@@ -108,7 +108,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+Nothing especially difficult stands out, but understanding the Spring Boot way of doing things took some time. Also getting the certificates in a predictable way took some effort. Making the Telegram bot had it's own learning curve too. Easiest part was the deployment since that is what I know the best. This project also made me realize that I do not like doing front end development.
 
 ---
 
@@ -128,7 +128,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+The course addresses and interesting topic and provides a platform for creating an actually useful application. It does seem though that there might have been some scope creep in the requirements of the course. This course needs a lot of hours put into it. The documentation required, while also necessary, is quite extensive and takes away from development time. In conclusion quite a fun but taxing course, that we got a project out of that might used for real one day.
 
 ---
 
