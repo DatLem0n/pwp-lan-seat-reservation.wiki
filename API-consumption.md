@@ -341,7 +341,7 @@ Cursor AI was used to improve wording and help with mermaid graph formatting in 
 | **Student**|**Estimated time**|
 |:----------:|:----------------:|
 |Kalle Asmundi|130h| 
-||| 
+|Eemeli Kyröläinen|125h| 
 |||
  
  
