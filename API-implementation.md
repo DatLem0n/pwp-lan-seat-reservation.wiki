@@ -58,7 +58,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |Locations       | /events/{event-id}/locations          |      List existing and creation of new locations in event        |     GET, POST         |     yes    |
 |Location       | /events/{event-id}/locations/{location-id}          |       Details and deletion of specific location        |     GET, DELETE         |     yes    |
 |Seats       | /events/{event-id}/locations/{location-id}/seats          |      List existing and creation of new seats in location        |     GET, POST         |     yes    |
-|Seat       | /events/{event-id}/locations/{location-id}/seats          |      Deletion of a specific seat by JSON body (`{"id": ...}`) and listing/creation of seats in a location        |     GET, POST, DELETE         |     yes    |
+|Seat       | /events/{event-id}/locations/{location-id}/seats          |      Deletion of a specific seat and listing/creation of seats in a location        |     GET, POST, DELETE         |     yes    |
 |Seat Reservations (location)       | /events/{event-id}/locations/{location-id}/seats/reservations          |      List reservation data for all seats in a location        |     GET         |     yes    |
 |Seat Reservation (single seat)       | /events/{event-id}/locations/{location-id}/seats/{seat-id}/reservation          |      Read, create, and cancel a single seat reservation        |     GET, POST, DELETE         |     yes    |
 |Users       | /users          |      Listing of users (admin only in service logic)        |     GET         |     yes    |
@@ -208,6 +208,7 @@ JSON schema validation is implemented via Jakarta Bean Validation annotations on
 
 ### Caching
 
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented server side caching</strong>
@@ -218,6 +219,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 </details>
 
 ---
+
 
 Server-side caching is not implemented in this version. All `GET` endpoints read fresh data from the database through service and repository layers. This simplifies correctness as the reservation state is frequently changing.
 ---
