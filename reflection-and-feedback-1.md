@@ -67,7 +67,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-The main improvement I would do is have the reservations in their own table instead of just being an attribute of the seat. The current implementation works just fine, but a separate reservation object would allow for more detailed information and complex handling. In addition there are a few features needed to make the API production ready like event organizer permissions etc.. The client is quite basic currently and the UX is not that great. That would need some improvements as well. For example normal users can see pages they probably should not. No sensitive information is shown but the page is still there. A separate admin section for the site would resolve this problem. All in all the application stack, in it's current state, could technically be used for seat reservation at a real LAN party.
+The main improvement I would do is have the reservations in their own table instead of just being an attribute of the seat. The current implementation works just fine, but a separate reservation object would allow for more detailed information and complex handling. I would also explore making the locations independent of events. The relations works well for LAN parties, but if I wanted the API to be more general separating locations and events could be useful. In addition there are a few features needed to make the API production ready like event organizer permissions for event management etc.. 
+
+The client is quite basic currently and the UX is not that great. That would need some improvements as well. For example normal users can see pages they probably should not. No sensitive information is shown but the page is still accessible. A separate admin section for the site would resolve this problem. There is also no way of "promoting" a user to admin through the API. Right now that has to be done straight on the database. All in all the application stack, in it's current state, could be used for seat reservation at a real LAN party.
 
 ---
 
@@ -87,7 +89,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-The main thing I would do differently is the reservation storing in the database in the way explained above. I would also delegate the front end development to someone who knows and enjoys that.
+The main thing I would do differently is the reservation storing in the database in the way explained above and perhaps separating the locations and events. I would also take time to carefully design the endpoints and design them in a way that perhaps does not reflect how the database is laid out. The endpoints should be designed first before starting to think about the database or other logic. This would likely lead to a simpler and more cohesive API and also help with client development. I would also delegate the frontend development to someone who knows and enjoys that.
 
 ---
 
@@ -108,7 +110,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-Nothing especially difficult stands out, but understanding the Spring Boot way of doing things took some time. Also getting the certificates in a predictable way took some effort. Making the Telegram bot had it's own learning curve too. Easiest part was the deployment since that is what I know the best. This project also made me realize that I do not like doing front end development.
+Nothing especially difficult stands out, but understanding the Spring Boot way of doing things took some time. Since Java is such a verbose language the amount of files started to grow rapidly as the project went forward. This made it quite difficult to keep track of where everything was. Spring Boots level of abstraction was both a blessing and a curse in that sense that it hid some of the verbose Java code, which lead to some confusion about how things were working. Getting the certificates in a predictable way also took some effort. Making the Telegram bot had it's own learning curve too. Easiest part was the deployment since that is what I know the best. This project also made me realize that I do not like doing frontend development.
 
 ---
 
@@ -128,7 +130,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-The course addresses and interesting topic and provides a platform for creating an actually useful application. It does seem though that there might have been some scope creep in the requirements of the course. This course needs a lot of hours put into it. The documentation required, while also necessary, is quite extensive and takes away from development time. In conclusion quite a fun but taxing course, that we got a project out of that might used for real one day.
+The course addresses and interesting and important topic and provides a platform for creating an actually useful application. It does seem though that there might have been some scope creep in the requirements of the course, perhaps due to AI. This course needs a lot of hours put into it. Perhaps some parts like the auxiliary service could be omitted in favor of more focus on the API. The documentation required, while also necessary, is quite extensive and takes away from development time. The exercises in Lovelace gave good insights into API design and development. They also made me realize that choosing to build our API with Spring Boot was the right decision. In conclusion quite a fun but taxing course, that we got a project out of that might used for real one day.
 
 ---
 
